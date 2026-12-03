@@ -1,0 +1,66 @@
+[
+  {
+    "id": "C001",
+    "name": "Classic Chocolate Cake",
+    "price": 4500,
+    "size": "1kg",
+    "description": "Rich dark chocolate ganache cake, our all-time best-seller.",
+    "category": "Cake"
+  },
+  {
+    "id": "C002",
+    "name": "Strawberry Bliss",
+    "price": 4000,
+    "size": "1kg",
+    "description": "Light vanilla sponge with layers of fresh strawberry cream.",
+    "category": "Cake"
+  },
+  {
+    "id": "C003",
+    "name": "Red Velvet",
+    "price": 5000,
+    "size": "1kg",
+    "description": "Signature red velvet cake with classic cream cheese frosting.",
+    "category": "Cake"
+  },
+  {
+    "id": "D001",
+    "name": "Strawberry Tart",
+    "price": 750,
+    "size": "Single Slice",
+    "description": "Buttery crust topped with fresh seasonal strawberries.",
+    "category": "Dessert"
+  },
+  {
+    "id": "D002",
+    "name": "Chocolate Lava Cake",
+    "price": 850,
+    "size": "Individual",
+    "description": "Warm, molten chocolate center, best served immediately.",
+    "category": "Dessert"
+  },
+  {
+    "id": "D003",
+    "name": "Brownie with Ice Cream",
+    "price": 750,
+    "size": "Individual",
+    "description": "Fudgy warm brownie served with a scoop of vanilla ice cream.",
+    "category": "Dessert"
+  },
+  {
+    "id": "D004",
+    "name": "Assorted Macarons",
+    "price": 850,
+    "size": "Box of 6",
+    "description": "A variety of delicate, colorful French meringue cookies.",
+    "category": "Dessert"
+  },
+  {
+    "id": "P001",
+    "name": "Red Velvet Cupcake",
+    "price": 400,
+    "size": "Single",
+    "description": "Mini version of our classic red velvet cake.",
+    "category": "Dessert"
+  }
+]

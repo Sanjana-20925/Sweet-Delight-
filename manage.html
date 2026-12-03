@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Delights | Manage Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Sweet Delights</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="order.html">Order</a></li>
+          <li class="nav-item"><a class="nav-link active" href="manage.html">Manage Products</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">🔎 Search Sweet Delights Product</h2>
+
+    <div class="input-group mb-3">
+      <input type="text" id="productID" class="form-control" placeholder="Enter Product ID">
+      <button id="searchBtn" class="btn btn-primary">Search by ID</button>
+    </div>
+
+    <div id="result" class="alert alert-secondary text-center" style="display:none;"></div>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mb-3">
+  <button id="loadAll" class="btn btn-success">Load All Products</button>
+  <button id="showAddForm" class="btn btn-warning">Add New Product</button>
+</div>
+
+<!-- where results of getAll.php appear -->
+<div id="allProducts" class="mt-3"></div>
+
+<!-- hidden add form -->
+<div id="addProductForm" class="card p-4 mt-4" style="display:none;">
+  <h5>Add a New Product</h5>
+  <form id="addForm" method="POST" action="addRecord.php">
+    <input type="hidden" name="form_type" value="product">
+    <div class="mb-2">
+      <label>ID</label>
+      <input type="text" name="id" class="form-control" required>
+    </div>
+    <div class="mb-2">
+      <label>Name</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-2">
+      <label>Price</label>
+      <input type="number" name="price" class="form-control" required>
+    </div>
+    <div class="mb-2">
+      <label>Size</label>
+      <input type="text" name="size" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Category</label>
+      <input type="text" name="category" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Description</label>
+      <textarea name="description" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Add Product</button>
+  </form>
+</div>
+
+
+  <!--J-->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!--Inline jQuery AJAX Code -->
+  <script>
+  $(document).ready(function () {
+    //Search Product by ID
+    $("#searchBtn").click(function () {
+      const id = $("#productID").val().trim();
+      const resultBox = $("#result");
+      resultBox.show();
+
+      if (id === "") {
+        resultBox.removeClass().addClass("alert alert-warning text-center")
+                 .text("Please enter a Product ID!");
+        return;
+      }
+
+      $.getJSON("getOne.php", { id: id }, function (data) {
+        if (data.error) {
+          resultBox.removeClass().addClass("alert alert-danger text-center")
+                   .text(data.error);
+        } else {
+          resultBox.removeClass().addClass("alert alert-success text-start")
+                   .html(`
+                     <h5>${data.name}</h5>
+                     <p><strong>Price:</strong> LKR ${data.price}</p>
+                     <p><strong>Category:</strong> ${data.category}</p>
+                     <p><strong>Description:</strong> ${data.description}</p>
+                   `);
+        }
+      }).fail(function (xhr, status, error) {
+        resultBox.removeClass().addClass("alert alert-danger text-center")
+                 .text("Error fetching data: " + error);
+      });
+    });
+
+
+    // Toggle Add Product Form
+    $("#showAddForm").click(function () {
+      $("#addProductForm").toggle();
+    });
+
+
+  // LOAD ALL PRODUCTS (getAll.php)
+$("#loadAll").click(function () {
+  $.ajax({
+    url: "getAll.php",
+    method: "GET",
+    dataType: "json",
+    success: function (data) {
+      let output = `
+        <h4 class="text-center mb-4 text-primary fw-bold">🌸 All Sweet Delights Products 🌸</h4>
+        <div class="row justify-content-center">
+      `;
+
+      $.each(data, function (i, item) {
+        // Assign a random soft color for each card
+        const colors = [
+          "bg-light border-primary",
+          "bg-warning-subtle border-warning",
+          "bg-info-subtle border-info",
+          "bg-success-subtle border-success",
+          "bg-danger-subtle border-danger",
+          "bg-secondary-subtle border-secondary",
+          "bg-pink-subtle border-pink"
+        ];
+        const color = colors[i % colors.length];
+
+        output += `
+          <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card ${color} shadow-sm border-3 h-100">
+              <div class="card-body">
+                <h5 class="card-title text-center fw-bold text-dark">${item.name}</h5>
+                <p class="card-text mb-1"><strong>ID:</strong> ${item.id}</p>
+                <p class="card-text mb-1"><strong>Category:</strong> ${item.category}</p>
+                <p class="card-text mb-1"><strong>Size:</strong> ${item.size || "N/A"}</p>
+                <p class="card-text"><strong>Price:</strong> LKR ${item.price}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      output += "</div>";
+      $("#allProducts").html(output);
+    },
+    error: function () {
+      $("#allProducts").html(
+        "<div class='alert alert-danger text-center'>Error loading products!</div>"
+      );
+    },
+  });
+});
+
+
+  // Add New Product
+    $("#addForm").submit(function (e) {
+      e.preventDefault();
+      $.post("addRecord.php", $(this).serialize(), function (response) {
+        alert(response.message);
+        $("#addForm")[0].reset();
+      }, "json");
+    });
+  });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+ 
+
+</body>
+</html>

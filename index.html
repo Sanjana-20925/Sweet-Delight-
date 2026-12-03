@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Delights | Home</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Sweet Delights</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="order.html">Order</a></li>
+           <li class="nav-item"><a class="nav-link" href="manage.html">Manage Products</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="text-center bg-light py-5">
+    <h1 class="display-5 fw-bold text-dark">Welcome to Sweet Delights</h1>
+    <p class="lead text-muted">Your destination for heavenly cakes and delightful desserts.</p>
+  
+    
+    <div class="d-flex justify-content-center gap-3 mt-3">
+    <a href="order.html" class="btn btn-primary" onclick="showOrderMessage()">Order Now</a> <!--onclick event #1-->
+    <a href="products.html" class="btn btn-success">View Menu</a>
+    <a href="products.html" class="btn btn-danger">Special Offers</a>
+    <!-- Added background-change button -->
+    <button id="bgChangeBtn" class="btn btn-warning">Change Background</button>
+    </div>
+  </div>
+ <!--HASHENI-->
+  
+
+  <!-- Grid Section -->
+  <div class="container mt-5">
+    <div id="bestSelling" class="container my-4 p-3 rounded" style="background-color:#fff3b0; cursor:pointer;">
+    <h2 class="text-center mb-4">Our Best Selling Items</h2> <!--Sanjana Border-->
+    
+    <!--SANJANA START-->
+    <div class="row g-4 justify-content-center" role="list">
+      <!-- 1) Responsive + rounded (uses srcset for different sizes) -->
+      <div class="col-12 col-md-4" role="listitem">
+        <div class="card h-100 text-center border-0">
+          <picture>
+            <source srcset="Classic Chocolate Cake.jpeg 1200w, Classic Chocolate Cake.jpeg 800w, Classic Chocolate Cake.jpeg 400w" sizes="(max-width: 576px) 100vw, 33vw">
+            <img src="images/Classic Chocolate Cake.jpeg" loading="lazy" class="card-img-top img-fluid rounded" alt="Classic chocolate layer cake with ganache and chocolate shards" style="max-width:280px;"
+            onmouseover="this.style.transform='scale(1.1)' "onmouseout="this.style.transform='scale(1)'"> <!--onmouseover & onmouseout event #3.1-->
+          </picture>
+          <div class="card-body">
+            <h3 class="h5 card-title">Classic Chocolate Cake</h3>
+            <p class="card-text text-muted small">Rich layers with silky ganache - a crowd favorite.</p>
+            <p class="fw-semibold mb-2" >Rs 4500.00</p>
+            <a href="products.html" class="btn btn-sm btn-outline-primary" aria-label="View Classic Chocolate Cake">View</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2) Circular image — show a tart as a circle -->
+      <div class="col-12 col-md-4" role="listitem">
+        <div class="card h-100 text-center border-0">
+          <figure class="d-flex justify-content-center pt-3 mb-0">
+            <picture>
+              <source srcset="strawberry tarts.jpeg 800w, strawberry tarts.jpeg 400w" sizes="(max-width: 576px) 200px, 200px">
+              <img src="images/strawberry tarts.jpeg" loading="lazy" class="rounded-circle" alt="Fresh strawberry tart on a rustic plate" style="width:200px;height:200px;object-fit:cover;"
+              onmouseover="this.style.transform='scale(1.1)' "onmouseout="this.style.transform='scale(1)'"> <!--onmouseover & onmouseout event #3.2-->
+            </picture>
+          </figure>
+          <div class="card-body">
+            <h3 class="h5 card-title">Strawberry Tart</h3>
+            <p class="card-text text-muted small">Buttery crust topped with fresh seasonal berries.</p>
+            <p class="fw-semibold mb-2">Rs 450.00</p>
+            <a href="products.html" class="btn btn-sm btn-outline-primary" aria-label="View Strawberry Tart">View</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3) Thumbnail style with border and centered caption -->
+      <div class="col-12 col-md-4" role="listitem">
+        <div class="card h-100 text-center border-0">
+          <picture>
+            <source srcset="Assorted Macarons.jpeg 1200w, Assorted Macarons.jpeg 800w, Assorted Macarons.jpeg 400w" sizes="(max-width: 576px) 100vw, 33vw">
+            <img src="images/Assorted Macarons.jpeg" loading="lazy" class="img-fluid img-thumbnail mx-auto d-block" alt="Colorful assorted macarons in a box" style="max-width:280px;"
+            onmouseover="this.style.transform='scale(1.1)' "onmouseout="this.style.transform='scale(1)'"> <!--onmouseover & onmouseout event #3.3-->
+          </picture>
+          <div class="card-body">
+            <h3 class="h5 card-title">Assorted Macarons</h3>
+            <p class="card-text text-muted small">Delicate, colorful flavors perfect for gifting.</p>
+            <p class="fw-semibold mb-2">Rs 850.00 </p>
+            <a href="products.html" class="btn btn-sm btn-outline-primary" aria-label="View Assorted Macarons">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div> <!--SANJANA END-->
+
+    <!-- Special Offer box (hover changes background via jQuery) -->
+  <div class="text-center mt-4">
+    <div id="specialOffer" class="p-4 rounded" style="background-color:#fff3b0; display:inline-block; cursor:pointer;">
+      <p class="mb-0 fw-semibold">Today's Special</p>
+    </div>
+  </div>
+
+
+
+  <!-- Footer -->
+  <footer class="text-center bg-dark text-white py-3 mt-5">
+    <p class="mb-0">© 2025 Sweet Delights</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  
+<!--  CSS Manipulation using jQuery (Background Color, toggle) -->
+  <script>
+    $(function(){
+      var $hero = $('.text-center.py-5').first();
+      var heroHadBgLight = $hero.hasClass('bg-light');
+      var toggled = false;
+
+      $("#bgChangeBtn").on("click", function(){
+        if (!toggled) {
+          $hero.removeClass('bg-light').css('background-color', 'transparent');
+          $("html, body").css('background-color', 'lightpink');
+          $(this).text('Restore Background');
+        } else {
+          if (heroHadBgLight) { $hero.addClass('bg-light'); }
+          $hero.css('background-color', '');
+          $("html, body").css('background-color', '');
+          $(this).text('Change Background');
+        }
+        toggled = !toggled;
+      });
+    });
+  </script>
+
+  <!-- jQuery hover: enter -> #ffb6c1, leave -> #fff3b0 -->
+  <script>
+    $(function(){
+      $('#bestSelling').hover(
+        function(){ $(this).css('background-color', '#ffb6c1'); },
+        function(){ $(this).css('background-color', '#fff3b0'); }
+      );
+    });
+  </script>
+
+  <script>
+    $(function(){
+      // Special Offer hover: enter -> green, leave -> original (#fff3b0)
+      $('#specialOffer').hover(
+        function(){ $(this).css('background-color', '#4CAF50'); },
+        function(){ $(this).css('background-color', '#fff3b0'); }
+      );
+    });
+  </script>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
